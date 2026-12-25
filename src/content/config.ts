@@ -49,6 +49,7 @@ const sideProjects = defineCollection({
     tagline: z.string(),
     techStack: z.array(z.string()),
     repo: z.string().url(),
+    demo: z.string().url().optional(),
     highlight: z.string().optional(),
     order: z.number()
   })
