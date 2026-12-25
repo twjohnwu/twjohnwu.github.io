@@ -1,0 +1,55 @@
+---
+urlSlug: ai-code-review
+lang: en
+title: AI Code Review in the MR Pipeline
+company: Cedars Digital
+period: 2025 – Present
+tagline: MRs on our GitLab main pipelines get reviewed against each service's own standards, and the model behind it is swappable
+heroMetrics:
+  - { value: 0, label: "Code changes to onboard a service" }
+  - { value: 2, label: "Internal survey rounds" }
+  - { value: 11, label: "Years of architecture reuse", suffix: "+" }
+techStack: ["TypeScript", "LLM API (pluggable provider)", "GitLab CI", "Docker", "SQLite", "BM25 + embedding hybrid retrieval"]
+order: 1
+---
+
+## Problem
+Review throughput falls behind once engineers produce code faster. What bothers me isn't the queue length, it's where senior attention goes: naming, missing tests, config that has drifted since the last release. The architecture questions, the ones only seniors can answer, wait behind all of that.
+
+## Architecture
+```mermaid
+flowchart LR
+  MR[GitLab MR trigger] --> Loader["Profile Loader<br/>Service Registry"]
+  Loader --> Standards["shared + system-specific<br/>review standards"]
+  Standards --> Retrieval["Retrieval layer<br/>hybrid search + token budget<br/>(fail-open)"]
+  Retrieval --> Composer[Prompt Composer]
+  Composer --> AI["LLM Provider<br/>(pluggable)"]
+  AI --> Reflect["Self-reflection validation<br/>(optional)"]
+  Reflect --> Comment[Post MR comment]
+```
+
+A service joins by registering a profile. Nothing lands in the service repo, so onboarding costs a team zero code changes and the review standards stay in one place instead of being copy-pasted into every pipeline.
+
+## Retrieval, not a bigger prompt (2026)
+The first version handed the reviewer everything it might need. That works until the review standards, the API contracts and a year of accumulated review history all want room in the same context window, and then it just stops. So in 2026 I replaced context assembly with retrieval, and built a small vector store on SQLite rather than adopting one. At this corpus size an external vector database is operational weight I'd be carrying for nothing.
+
+Retrieval is hybrid. BM25 and embedding search get fused with RRF and routed in two structured tiers, and each source has its own token budget so one corpus can't crowd the others out of the prompt. The index is built offline and published atomically. Every stage fails open: hybrid degrades to lexical, lexical degrades to loading everything. A broken index makes a review slower. It never blocks a merge.
+
+A benchmark runs against it every day, with pass gates I fixed before the first run.
+
+## My role
+Design of v1.0 through the v2.0 expansion, including the profile module, the self-reflection pass, and the rollout across microservices.
+
+## Impact
+- v1.0 → v2.0 took it from the initial rollout to frontend and backend microservices on main pipelines
+- Two internal survey rounds: most engineers change their code on the suggestions before merging, and the reliance grew between iterations
+- Before rollout I put it through two rounds of independent adversarial code review, and each fix shipped with a paired mutation test, so the CI gate actually stops a merge
+
+## Lessons — the same skeleton, three times over
+In 2015 at iPanSec I built A4P: a Python subprocess driving MobSF, a crawler scraping the report, structured output at the end.
+
+In 2025 at Cedars, AI Code Review swapped MobSF for an LLM API. The rest of the skeleton barely moved.
+
+In 2026 the retrieval layer went in and the skeleton *still* barely moved. The one real change is that the model now gets a selection instead of the whole pile.
+
+A senior engineer's long-term value isn't the newest framework they can name. It's noticing which old problem just got a better solution.

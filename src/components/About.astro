@@ -1,0 +1,21 @@
+---
+import { getLocaleFromUrl } from '../i18n';
+const locale = getLocaleFromUrl(Astro.url);
+const paragraphs = locale === 'zh-TW'
+  ? [
+      '我在 Cedars Digital 擔任 R&D Team Lead。公司那套跑在 CI 上的 AI code review 平台是我建的，到現在也還在維護。後來我又加了兩樣東西：一個 skill，會讀每次 review 的結果、修掉真正的問題，再重跑到通過為止；還有一套統計，讓團隊看得到 agent 實際用了多少。',
+      '工作之外，我做自己的開源工具：tlor-orchestration 是 Claude Code 的多代理調度 plugin，MRInspect 是用 Go 寫的 AI merge request review 工具。',
+      '在這之前，我做的是政府、IoT 與醫療的上線系統。最讓我有感的是 WiSide：一個群眾流量平台，應用層與輸出層由我一個人從零寫出來，到 2021 年跑在全台超過 314 台掃描器上。做它的那支工程團隊，是我在 Taiwan Data Science Co. 共同創立的。'
+    ]
+  : [
+      "I'm an R&D Team Lead at Cedars Digital. I built the AI code review platform that runs in our CI, and I still maintain it. Around it I added a skill that reads each review, fixes what is real and re-runs until it passes, and telemetry that shows how much the team actually uses its agents.",
+      "Outside work I build my own open-source tools: tlor-orchestration, a multi-agent plugin for Claude Code, and MRInspect, an AI merge request reviewer written in Go.",
+      "Before this I built production systems in government, IoT and healthcare. The one I'm proudest of is WiSide, a crowd-counting platform whose application and output layers I wrote alone. By 2021 it ran on more than 314 scanners across Taiwan. I co-founded the engineering team behind it at Taiwan Data Science Co."
+    ];
+---
+<section id="about" class="mx-auto max-w-5xl px-6 py-16">
+  <h2 class="text-3xl font-semibold mb-6">About</h2>
+  <div class="max-w-3xl space-y-4">
+    {paragraphs.map((p) => <p class="leading-relaxed text-slate-700 dark:text-slate-300">{p}</p>)}
+  </div>
+</section>

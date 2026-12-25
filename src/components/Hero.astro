@@ -1,0 +1,23 @@
+---
+import { getLocaleFromUrl } from '../i18n';
+const locale = getLocaleFromUrl(Astro.url);
+const copy = locale === 'zh-TW'
+  ? {
+      name: 'John Wu',
+      role: 'R&D Team Lead（Tech Lead）· AI 開發者工具 · 開發者生產力 · 系統設計',
+      tagline: '我做開發者工具：把工程師每天重複的判斷交給工具，再量測它有沒有用。在 Cedars Digital，我建了跑在 CI 上的 AI code review 平台。過去十四年，我在政府、IoT、醫療與 SaaS 都做過實際上線的系統。'
+    }
+  : {
+      name: 'John Wu',
+      role: 'R&D Team Lead (Tech Lead) · AI Developer Tools · Developer Productivity · System Design',
+      tagline: "I build tools that take over the judgment calls engineers repeat every day, and I measure whether they work. At Cedars Digital I built the AI code review platform that runs in our CI. I've been shipping production systems for fourteen years, across government, IoT, healthcare and SaaS."
+    };
+---
+<section class="mx-auto max-w-5xl px-6 pt-16 pb-12">
+  <h1 class="text-4xl md:text-6xl font-bold tracking-tight">{copy.name}</h1>
+  <p class="mt-3 text-lg text-brand">{copy.role}</p>
+  <p class="mt-6 max-w-2xl text-slate-600 dark:text-slate-300 leading-relaxed">{copy.tagline}</p>
+  <div class="mt-8 flex gap-3">
+    <a href="https://www.linkedin.com/in/twjohnwu/" target="_blank" rel="noopener" class="rounded-md border border-slate-300 dark:border-slate-700 px-4 py-2 text-sm">LinkedIn</a>
+  </div>
+</section>

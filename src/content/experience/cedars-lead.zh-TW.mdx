@@ -1,0 +1,16 @@
+---
+urlSlug: cedars-lead
+lang: zh-TW
+company: Cedars Digital
+title: R&D Team Lead
+period: 2024-05 → Present
+location: 台北
+order: 1
+bullets:
+  - "做了一套 AI code review 平台，接進 GitLab CI/CD，v1.0 在 2025 年上線。一開始就是 config-driven：共用的與各系統專屬的 review 標準組合成 prompt，新服務只要在設定檔登記就能上線，一行程式碼都不必改；LLM 放在可替換的 provider 層後面。"
+  - "review 平台 v2.0 加了 self-reflection 這一關，鋪到前端和後端的微服務 repo。兩輪內部問卷的結果是，多數工程師會照它的建議在合併前改 code，而且依賴程度每一次迭代都再高一點。v2.1 在上線一年後補上正式環境的檢索層，是自建的嵌入式向量庫，用 BM25 加 embedding 的混合排序。我另外在公司內部的 agent plugin 加了一個 review-loop skill：逐一驗證每個 blocking finding、修掉，再重跑 review，直到 LGTM。"
+  - "負責供應鏈管理系統的後端，屬於公司 v2.0 平台重寫：跟 PO 排 milestone，再用 OpenAPI v3.0 的介面契約跟團隊前端以及另外兩條產品線整合。我和同事共同導入規格驅動開發（SDD，Specification-Driven Development），並實作了 spec-kit → contract → 介接這條流程，撐住一次架構級的重新設計。跨產品線的 contract 層是我建起來、也還在維護的：40 份以上的介面 YAML，由腳本檢查。"
+  - "選定並推行團隊的前端技術設計文件規範，10 個章節的模板配 4 種標準圖，用 validator 強制檢核，也做成公司內部 agent plugin 的一個 skill。"
+  - "帶過 5–12 人的研發團隊（前端、後端、Singapore remote），交付一直穩定。當時也帶著每個成員往獨立承擔全端的方向走。"
+  - "年度 IaC（基礎設施即程式碼）計畫由我召集，把現行的 GCP 架構寫成 Terraform，納進 GitLab 版控。"
+---
