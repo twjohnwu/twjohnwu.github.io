@@ -1,6 +1,7 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import LangSwitch from './LangSwitch.astro';
+import ReadyAimFire from './ReadyAimFire.astro';
 import { getLocaleFromUrl, t } from '../i18n';
 const locale = getLocaleFromUrl(Astro.url);
 const home = locale === 'zh-TW' ? '/' : '/en/';
@@ -24,6 +25,7 @@ const home = locale === 'zh-TW' ? '/' : '/en/';
       <a href={`${home}#cases`}>{t(locale, 'nav.cases')}</a>
     </div>
     <div class="flex items-center gap-2">
+      <ReadyAimFire label={`Ready, Aim, Fire: ${t(locale, 'cta.playDemo')}`} />
       <LangSwitch />
       <ThemeToggle />
     </div>
